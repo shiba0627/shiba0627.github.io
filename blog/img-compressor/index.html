@@ -26,13 +26,19 @@
     <div class="date">2026-12-05</div>
     <h1><span class="l-en">I Made an Image Compression Tool</span><span class="l-ja">画像圧縮ツールを作りました</span></h1>
     <p><span class="l-en">I built a desktop GUI tool for resizing and compressing images, written in Python with Tkinter and Pillow. You can shrink an image by percentage or to a target resolution, and set the compression for each output format (PNG / JPEG / WebP / BMP). Before saving, the tool shows the original and the compressed result side by side, with the file size and reduction rate, and it can process multiple images in one batch.</span><span class="l-ja">Python（Tkinter と Pillow）で、画像のリサイズと圧縮を行うデスクトップGUIツールを作りました。倍率指定と解像度指定の両方で縮小でき、保存形式（PNG / JPEG / WebP / BMP）ごとに圧縮設定を指定できます。保存する前に、元画像と圧縮結果を並べて、ファイルサイズと削減率を確認できます。複数画像の一括処理にも対応しています。</span></p>
-    <p><img src="ツール_resize50_quality70.jpg" alt="画像圧縮ツールのGUI画面"></p>
+    <p><img src="ツール_resize50_quality70.jpg" alt="画像圧縮ツールのGUI画面" style="display:block;width:100%;max-width:520px;margin:10px auto;"></p>
     <p><span class="l-en">In fact, the photos in my <a href="../view2026-report/index.html">ViEW2026 report</a> were compressed with this very tool, at 50% size and JPEG quality 85. The output file names record the settings, like <i>IMG_1470_resize50_quality85.jpg</i>.</span><span class="l-ja">実は、<a href="../view2026-report/index.html">ViEW2026参加の記事</a>の写真は、このツールで50%縮小・JPEG品質85で圧縮したものです。出力ファイル名には <i>IMG_1470_resize50_quality85.jpg</i> のように設定が記録されます。</span></p>
     <p><span class="l-en">Here is what the quality setting does to the same Ferris wheel photo. The first was saved at 50% size and quality 70 (about 361 KB); the second at 48% size and quality 1 (about 32 KB). At quality 1 the file is roughly one-eleventh the size, and the compression artifacts are clearly visible.</span><span class="l-ja">同じ観覧車の写真で、品質設定による見た目の変化を示します。1枚目は50%縮小・品質70（約361 KB）、2枚目は48%縮小・品質1（約32 KB）です。品質1ではファイルサイズが約11分の1になる代わりに、圧縮ノイズがはっきり見えます。</span></p>
-    <p><img src="観覧車_resize50_quality70.jpg" alt="観覧車（50%縮小・品質70）"></p>
-    <p><span class="l-en">Ferris wheel at 50% size, quality 70 (about 361 KB).</span><span class="l-ja">観覧車：50%縮小・品質70（約361 KB）。</span></p>
-    <p><img src="観覧車_resize48_quality1.jpg" alt="観覧車（48%縮小・品質1）"></p>
-    <p><span class="l-en">The same photo at 48% size, quality 1 (about 32 KB).</span><span class="l-ja">同じ写真：48%縮小・品質1（約32 KB）。</span></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;">
+      <div style="flex:1 1 230px;min-width:230px;">
+        <img src="観覧車_resize50_quality70.jpg" alt="観覧車（50%縮小・品質70）" style="margin:0;">
+        <p style="margin:4px 0 0;"><span class="l-en">50% size, quality 70 (about 361 KB).</span><span class="l-ja">50%縮小・品質70（約361 KB）。</span></p>
+      </div>
+      <div style="flex:1 1 230px;min-width:230px;">
+        <img src="観覧車_resize48_quality1.jpg" alt="観覧車（48%縮小・品質1）" style="margin:0;">
+        <p style="margin:4px 0 0;"><span class="l-en">48% size, quality 1 (about 32 KB).</span><span class="l-ja">48%縮小・品質1（約32 KB）。</span></p>
+      </div>
+    </div>
     <p><span class="l-en">The code is on GitHub: <a href="https://github.com/shiba0627/Img_Compressor">shiba0627/Img_Compressor</a>. Dependencies are managed with uv, so it runs with <i>uv run python main.py</i> after cloning.</span><span class="l-ja">コードは GitHub の <a href="https://github.com/shiba0627/Img_Compressor">shiba0627/Img_Compressor</a> で公開しています。依存関係は uv で管理していて、クローン後に <i>uv run python main.py</i> で起動できます。</span></p>
     <p><span class="l-en"><b>Update (Dec 5, 2026):</b> I added a Windows launcher, <i>Img_Compressor.bat</i>. Copy it to the desktop, set <i>PROJECT_DIR</i> in the file to the folder that contains <i>main.py</i>, and the tool starts with a double-click. The batch file moves to the project folder, checks that uv is available, runs <i>uv run python main.py</i>, and keeps the window open if an error occurs, so the cause is easy to see.</span><span class="l-ja"><b>更新（2026年12月5日）：</b>Windows用の起動バッチ <i>Img_Compressor.bat</i> を追加しました。デスクトップにコピーして、ファイル内の <i>PROJECT_DIR</i> を <i>main.py</i> のあるフォルダの絶対パスに書き換えれば、ダブルクリックで起動できます。バッチ側でプロジェクトフォルダへの移動と uv の有無の確認を行い、<i>uv run python main.py</i> を実行します。エラー時はウィンドウが残るので、原因を確認できます。</span></p>
     <p><span class="l-en">The same update also added setting presets (High quality 100% / Q90, Standard 75% / Q80, Lightweight 50% / Q70) and an \u201cOpen output folder\u201d button.</span><span class="l-ja">あわせて、おすすめ設定のプリセット（高画質 100%・Q90、標準 75%・Q80、軽量 50%・Q70）と、「保存先フォルダを開く」ボタンも追加しました。</span></p>
