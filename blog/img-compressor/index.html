@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Made an Image Compression Tool — Naofumi Tonegawa</title>
+<meta name="description" content="I built a desktop GUI tool that resizes images by percentage or resolution and compresses them per format, with a side-by-side preview before saving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+<script>try{document.documentElement.dataset.lang=(localStorage.getItem('mugi-lang')==='ja')?'ja':'en';}catch(e){document.documentElement.dataset.lang='en';}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="../../blog.html"><span class="l-en">← Blog</span><span class="l-ja">← ブログ</span></a>
+    <a href="../../index.html"><span class="l-en">Home</span><span class="l-ja">ホーム</span></a>
+    <button id="langBtn" type="button">日本語</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="post">
+    <div class="date">2026-12-05</div>
+    <h1><span class="l-en">I Made an Image Compression Tool</span><span class="l-ja">画像圧縮ツールを作りました</span></h1>
+    <p><span class="l-en">I built a desktop GUI tool for resizing and compressing images, written in Python with Tkinter and Pillow. You can shrink an image by percentage or to a target resolution, and set the compression for each output format (PNG / JPEG / WebP / BMP). Before saving, the tool shows the original and the compressed result side by side, with the file size and reduction rate, and it can process multiple images in one batch.</span><span class="l-ja">Python（Tkinter と Pillow）で、画像のリサイズと圧縮を行うデスクトップGUIツールを作りました。倍率指定と解像度指定の両方で縮小でき、保存形式（PNG / JPEG / WebP / BMP）ごとに圧縮設定を指定できます。保存する前に、元画像と圧縮結果を並べて、ファイルサイズと削減率を確認できます。複数画像の一括処理にも対応しています。</span></p>
+    <p><img src="1.jpg" alt="画像圧縮ツールのGUI画面"></p>
+    <p><span class="l-en">In fact, the photos in my <a href="../view2026-report/index.html">ViEW2026 report</a> were compressed with this very tool, at 50% size and JPEG quality 85. The output file names record the settings, like <i>IMG_1470_resize50_quality85.jpg</i>.</span><span class="l-ja">実は、<a href="../view2026-report/index.html">ViEW2026参加の記事</a>の写真は、このツールで50%縮小・JPEG品質85で圧縮したものです。出力ファイル名には <i>IMG_1470_resize50_quality85.jpg</i> のように設定が記録されます。</span></p>
+    <p><span class="l-en">The code is on GitHub: <a href="https://github.com/shiba0627/Img_Compressor">shiba0627/Img_Compressor</a>. Dependencies are managed with uv, so it runs with <i>uv run python main.py</i> after cloning.</span><span class="l-ja">コードは GitHub の <a href="https://github.com/shiba0627/Img_Compressor">shiba0627/Img_Compressor</a> で公開しています。依存関係は uv で管理していて、クローン後に <i>uv run python main.py</i> で起動できます。</span></p>
+    <p><a class="tag" href="../../blog.html?cat=life"><span class="l-en">Life</span><span class="l-ja">日常</span></a></p>
+    <div class="pager"><a class="prev" href="../null2n/index.html"><small><span class="l-en">← Older</span><span class="l-ja">← 前の記事</span></small><span class="l-en">Visited null²ⁿ in Yokohama</span><span class="l-ja">横浜でnull²ⁿを見てきました</span></a></div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="year"></span> Naofumi Tonegawa. <a href="../../index.html"><span class="l-en">Back to Home</span><span class="l-ja">ホームへ戻る</span></a>
+    <div style="margin-top:6px;"><span class="l-en">Visitors:</span><span class="l-ja">来訪者：</span> <span id="busuanzi_value_site_uv">-</span> · <span class="l-en">Visits:</span><span class="l-ja">訪問数：</span> <span id="busuanzi_value_site_pv">-</span></div>
+  </div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script src="../blog.js"></script>
+</body>
+</html>
