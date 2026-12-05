@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastiche_LM: First Results — the Style Is There, the Story Is Not — Naofumi Tonegawa</title>
+<meta name="description" content="First generation results from Pastiche_LM: the fine-tuned model writes in the novel's voice, but the story drifts away from the prompt. Base model vs LoRA, compared on the same opening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+<script>try{document.documentElement.dataset.lang=(localStorage.getItem('mugi-lang')==='ja')?'ja':'en';}catch(e){document.documentElement.dataset.lang='en';}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="../../blog.html"><span class="l-en">← Blog</span><span class="l-ja">← ブログ</span></a>
+    <a href="../../index.html"><span class="l-en">Home</span><span class="l-ja">ホーム</span></a>
+    <button id="langBtn" type="button">日本語</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="post">
+    <div class="date">2026-12-06</div>
+    <h1><span class="l-en">Pastiche_LM: First Results — the Style Is There, the Story Is Not</span><span class="l-ja">Pastiche_LM最初の生成結果：文体は似たが、話は破綻した</span></h1>
+    <p><span class="l-en">The full training run (226 steps, about 2 hours 45 minutes) has finished, so I ran the first generation test. I gave the base model and the fine-tuned model the same opening — one I wrote myself, about a boy with memories of a past life, now a blacksmith's son in a frontier village, who discovers water magic at a well — and let each of them generate 800 tokens.</span><span class="l-ja">本学習（226ステップ、約2時間45分）が終わったので、最初の生成テストを行いました。ベースモデルと学習後のモデルの両方に、自作の書き出し――前世の記憶を持つ少年が辺境の村で鍛冶屋の息子をしており、井戸で水の魔法に目覚める場面――を与え、それぞれ800トークンを生成させました。</span></p>
+    <p><span class="l-en">The prompt (my own text):</span><span class="l-ja">入力した書き出し（自作）：</span></p>
+<pre style="white-space:pre-wrap; font-family:inherit; background:#f4f7fb; border:1px solid #dbe4f0; padding:14px 16px; font-size:.92rem; line-height:1.8;">俺には前世の記憶がある。
+　といっても、前の人生で大したことをした覚えはない。毎日会社と家を往復して、休みの日は寝て過ごして、気づけば三十年が過ぎていた。
+　そんな俺が、今は辺境の村で鍛冶屋の息子をやっている。
+
+　十歳になった朝、親父に言われて井戸の水を汲みに行った。
+　釣瓶を引き上げる途中で、ふと試してみたくなったのだ。
+「水よ、集まれ」
+　詠唱というほどのものではない。ただ、指先に意識を集中して、そう念じただけだった。
+　すると、桶の水が小さく波打ち、雫がひとつ、重力に逆らって浮かび上がった。
+　俺はしばらく、宙に浮く雫を見つめていた。
+　どうやらこの世界には、本当に魔法があるらしい。</pre>
+    <p><span class="l-en">The base model drifts away from the scene within a few lines — a fishing rod appears out of nowhere — and by the end it is stuck in an endless exchange of "I'm home" / "welcome home" greetings. It never produced an end-of-text token (800 tokens, 45.6 s).</span><span class="l-ja">ベースモデルは数行で場面から逸れ、唐突に釣り竿が登場し、最後は「ただいま」「おかえりなさいませ」の応酬のループに落ちました。終了トークンも出ませんでした（800トークン、45.6秒）。</span></p>
+<pre style="white-space:pre-wrap; font-family:inherit; background:#f4f7fb; border:1px solid #dbe4f0; padding:14px 16px; font-size:.92rem; line-height:1.8;">　「おーい。水汲んでくれよー」
+　井戸から顔を出した親父が叫んだ。俺は釣瓶を放して駆け寄った。
+「なにやってんだよ！またお前かよー！」
+　俺の言葉に親父は苦笑いを浮かべる。そして、もう片方の手を使って釣瓶を引き上げ始めた。
+……（中略）……
+「ただいま帰りましたー」
+「おかえりなさいませー」
+「おっ、お帰りー」
+「おかえりなさい。今日も疲れたでしょう？」
+（以下、「ただいま」「おかえり」の応酬が延々と続く）</pre>
+    <p><span class="l-en">The fine-tuned model is a different creature. The voice is unmistakably the novel's: the first-person explanatory monologue, the paragraph rhythm, the way a theory is built up step by step (800 tokens, 89.4 s).</span><span class="l-ja">学習後のモデルは別物でした。一人称の解説調の語り、段落のリズム、理論を一段ずつ積み上げていく進め方まで、文体は紛れもなく原作のものです（800トークン、89.4秒）。</span></p>
+<pre style="white-space:pre-wrap; font-family:inherit; background:#f4f7fb; border:1px solid #dbe4f0; padding:14px 16px; font-size:.92rem; line-height:1.8;">　それからだ。
+　魔法が使えるという事を知り、どんどんと試していったのは。
+　まず炎の魔術から始めたが、すぐに飽きて風や水の魔術へと移っていった。
+……（中略）……
+　物体を生成するためには、事前にその形状を知っておかなければならないからだ。
+　例えば『椅子』を作りたいなら、椅子の形状を知っていなければいけない。
+……（中略）……
+　そこで思いついたのが、『転移法陣』だった。
+　瞬間移動だ。</pre>
+    <p><span class="l-en">But the story is broken. The ten-year-old at the well vanishes; before long the narrator is creating matter, writing a magic textbook and inventing teleportation circles. He has turned into the novel's great researcher, not the boy in my prompt. The model learned whose voice to speak in, but not whose story it is telling — the strongest narrative pattern in the training data overrides the situation set by the prompt. It never produced an end-of-text token either.</span><span class="l-ja">ただし、話は破綻しています。井戸のそばの十歳の少年はどこかへ消え、語り手はいつの間にか物体を生成し、魔術教本を書き、転移法陣を発明しています。入力の少年ではなく、原作の大研究者にすり替わっているのです。モデルは「誰の声で語るか」は学びましたが、「誰の話を語るか」は学べていません。学習データの中で最も強い物語のパターンが、入力の設定を上書きしてしまいます。こちらも終了トークンは出ませんでした。</span></p>
+    <p><span class="l-en">Next, the evaluation continues with more prompts — my own openings and scenes held out in the validation set — plus a perplexity comparison, and then I will think about countermeasures for the setting collapse.</span><span class="l-ja">次は、自作の書き出しと検証用に残した場面でプロンプトを増やした評価と、パープレキシティの比較を続け、そのうえで設定の破綻への対策を考えます。</span></p>
+    <p><a class="tag" href="../../blog.html?cat=life"><span class="l-en">Life</span><span class="l-ja">日常</span></a></p>
+    <div class="pager"><a class="prev" href="../pastiche-lm/index.html"><small><span class="l-en">← Older</span><span class="l-ja">← 前の記事</span></small><span class="l-en">Pastiche_LM: Teaching an LLM to Continue a Novel</span><span class="l-ja">Pastiche_LM：小説の続きを書くLLMを作る</span></a></div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="year"></span> Naofumi Tonegawa. <a href="../../index.html"><span class="l-en">Back to Home</span><span class="l-ja">ホームへ戻る</span></a>
+    <div style="margin-top:6px;"><span class="l-en">Visitors:</span><span class="l-ja">来訪者：</span> <span id="busuanzi_value_site_uv">-</span> · <span class="l-en">Visits:</span><span class="l-ja">訪問数：</span> <span id="busuanzi_value_site_pv">-</span></div>
+  </div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script src="../blog.js"></script>
+</body>
+</html>
