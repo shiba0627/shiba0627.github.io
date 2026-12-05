@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastiche_LM: Teaching an LLM to Continue a Novel — Naofumi Tonegawa</title>
+<meta name="description" content="Progress report on Pastiche_LM, a local tool that fine-tunes a Japanese LLM with QLoRA on a novel's text so it can continue the story in the same style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+<script>try{document.documentElement.dataset.lang=(localStorage.getItem('mugi-lang')==='ja')?'ja':'en';}catch(e){document.documentElement.dataset.lang='en';}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="../../blog.html"><span class="l-en">← Blog</span><span class="l-ja">← ブログ</span></a>
+    <a href="../../index.html"><span class="l-en">Home</span><span class="l-ja">ホーム</span></a>
+    <button id="langBtn" type="button">日本語</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="post">
+    <div class="date">2026-12-06</div>
+    <h1><span class="l-en">Pastiche_LM: Teaching an LLM to Continue a Novel</span><span class="l-ja">Pastiche_LM：小説の続きを書くLLMを作る</span></h1>
+    <p><span class="l-en">I started a personal project called Pastiche_LM. It fine-tunes a Japanese base LLM (llm-jp/llm-jp-4-8b-base) with QLoRA on the text of a novel, so that when it is given an opening or a scene from the middle of the story, it continues writing in the same style. Everything runs locally on my own PC (RTX 3060 12 GB, under WSL2). The code is public on GitHub; the training data and the model weights are not published.</span><span class="l-ja">個人プロジェクト「Pastiche_LM」を始めました。日本語のベースLLM（llm-jp/llm-jp-4-8b-base）に小説の本文をQLoRAで追加学習させ、冒頭や物語の途中を与えると、同じ文体で続きを書かせるツールです。すべて自分のPC（RTX 3060 12GB、WSL2上）のローカルで動きます。コードはGitHubで公開していますが、学習データとモデルの重みは公開しません。</span></p>
+    <p><span class="l-en">The first half of the work was data preparation. I extracted the text from a vertically typeset PDF, rebuilding its columns into lines (lines of a single character came down to 0.06%), then separated out the front matter and the author's afterwords and split the body into 285 episodes. The episodes were tokenized into chunks of at most 1,024 tokens with up to 128 tokens of overlap, never crossing an episode boundary: 265 episodes / 1,804 chunks for training and 20 episodes / 140 chunks (7.2%) for validation, split by episode so that no story appears on both sides.</span><span class="l-ja">作業の前半はデータの準備でした。縦書きのPDFから本文を抽出し、段組みの列を行へ組み直し（1文字だけの行は0.06%まで減少）、前付けと作者の後書きを分離して、本文を285話に分割しました。各話は最大1,024トークン、重なり128トークン以内のチャンクに切り、話をまたがないようにしています。分割は話の単位で、学習用が265話・1,804チャンク、検証用が20話・140チャンク（7.2%）です。</span></p>
+    <p><span class="l-en">A 30-step smoke run came next: the validation loss improved from 2.776 to 2.623, peak VRAM allocation stayed at 9.23 GiB, and one step took about 41 seconds. Resuming from a checkpoint also works. The full run — 226 steps, about 2 hours 45 minutes — started on December 6 and is running as I write this.</span><span class="l-ja">次に30ステップのスモーク学習を行い、検証lossが2.776から2.623へ改善しました。VRAMの割り当ては最大9.23 GiB、1ステップは約41秒です。チェックポイントからの再開も確認できました。本学習（226ステップ、約2時間45分）は12月6日に開始し、この記事を書いている時点で実行中です。</span></p>
+    <p><span class="l-en">The next phase is generation and evaluation: comparing the base model and the fine-tuned adapter by perplexity and by the continuations they write, using openings I wrote myself and scenes held out in the validation set as prompts.</span><span class="l-ja">次のフェーズは生成と評価です。ベースモデルと学習後のアダプタを、パープレキシティと実際の続きの文章で比較します。プロンプトには、自作の書き出しと、検証用に残した話の場面を使う予定です。</span></p>
+    <p><span class="l-en">Repository: </span><span class="l-ja">リポジトリ：</span><a href="https://github.com/shiba0627/Pastiche_LM">github.com/shiba0627/Pastiche_LM</a></p>
+    <p><a class="tag" href="../../blog.html?cat=life"><span class="l-en">Life</span><span class="l-ja">日常</span></a></p>
+    <div class="pager"><a class="prev" href="../img-compressor/index.html"><small><span class="l-en">← Older</span><span class="l-ja">← 前の記事</span></small><span class="l-en">I Made an Image Compression Tool</span><span class="l-ja">画像圧縮ツールを作りました</span></a></div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="year"></span> Naofumi Tonegawa. <a href="../../index.html"><span class="l-en">Back to Home</span><span class="l-ja">ホームへ戻る</span></a>
+    <div style="margin-top:6px;"><span class="l-en">Visitors:</span><span class="l-ja">来訪者：</span> <span id="busuanzi_value_site_uv">-</span> · <span class="l-en">Visits:</span><span class="l-ja">訪問数：</span> <span id="busuanzi_value_site_pv">-</span></div>
+  </div>
+</footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script src="../blog.js"></script>
+</body>
+</html>
