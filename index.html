@@ -41,7 +41,7 @@
   @keyframes scrollHint{0%,100%{transform:translateY(0); opacity:.85}50%{transform:translateY(8px); opacity:.4}}
   header.hero{position:relative; overflow:hidden; color:#fff;
     background:#0b2440;
-    padding:98px 20px 64px;}
+    padding:48px 20px 32px;}
   header.hero::before{display:none;}
   .hero .wrap{position:relative; z-index:1;}
   .hero .kicker{font-family:"IBM Plex Mono", monospace; font-size:.82rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
@@ -83,9 +83,9 @@
   /* ===== sections ===== */
   main{padding:6px 0 20px;}
   section{padding:44px 0 10px; scroll-margin-top:64px;}
-  #about{padding-top:88px;} #research{padding-top:28px;} #publications{padding-top:76px;}
-  #projects{padding-top:24px;} #skills{padding-top:64px;} #career{padding-top:20px;}
-  #schedule{padding-top:24px;} #blog{padding-top:70px;}
+  #about{padding-top:88px;} #publications{padding-top:76px;}
+  #projects{padding-top:24px;} #career{padding-top:20px;}
+  #blog{padding-top:70px;}
   #links{padding-top:16px; padding-bottom:36px;}
   .eyebrow{font-family:"IBM Plex Mono", monospace; font-size:.78rem; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--accent);}
   h2{font-size:1.85rem; line-height:1.3; margin:4px 0 18px; color:var(--navy);}
@@ -217,6 +217,9 @@
   .link-list{list-style:none; margin-left:0;}
   .link-list li{margin-bottom:8px; font-size:1rem;}
   footer{border-top:1px solid var(--line); padding:26px 0 44px; color:var(--sub); font-size:.9rem; margin-top:30px;}
+  .cbadge{display:inline-flex; border-radius:4px; overflow:hidden; font-family:"IBM Plex Mono", monospace; font-size:.78rem; margin-right:8px; vertical-align:middle;}
+  .cbadge-label{background:#5b6a78; color:#fff; padding:2px 8px;}
+  .cbadge-value{background:var(--accent); color:#fff; padding:2px 8px; font-weight:700;}
 
   /* ===== reveal ===== */
   .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
@@ -240,18 +243,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Assistive Robotics × Gaze Interaction</div>
-    <h1>Naofumi Tonegawa</h1>
-    <div class="jp">舍川 尚史</div>
-    <div class="tagline"><span class="l-en">Tonegawa Naofumi's Website</span><span class="l-ja">舍川尚史のホームページ</span></div>
-    <div class="affil"><span class="l-en">Kotani&ndash;Watanabe Laboratory, Course of Mechatronics,<br>
-      Graduate School of Engineering, University of Yamanashi, Japan</span><span class="l-ja">山梨大学大学院 工学専攻 メカトロニクスコース<br>
-      小谷・渡辺研究室</span></div>
-    <div class="cta">
-      <a class="btn btn-primary" href="#research"><span class="l-en">See the Research</span><span class="l-ja">研究を見る</span></a>
-      <a class="btn btn-ghost" href="#publications"><span class="l-en">Publications</span><span class="l-ja">業績を見る</span></a>
-      <a class="btn btn-ghost" href="blog.html"><span class="l-en">Blog</span><span class="l-ja">ブログ</span></a>
-    </div>
+    <h1>Naofumi Tonegawa <span class="jp">舍川 尚史</span></h1>
   </div>
   <div class="scroll-hint">⌄</div>
 </header>
@@ -259,12 +251,9 @@
 <nav class="toc">
   <div class="wrap">
     <a href="#about"><span class="l-en">About</span><span class="l-ja">概要</span></a>
-    <a href="#research"><span class="l-en">Research</span><span class="l-ja">研究</span></a>
     <a href="#publications"><span class="l-en">Publications</span><span class="l-ja">業績</span></a>
     <a href="#projects"><span class="l-en">Projects</span><span class="l-ja">プロジェクト</span></a>
-    <a href="#skills"><span class="l-en">Skills</span><span class="l-ja">スキル</span></a>
     <a href="#career"><span class="l-en">Career</span><span class="l-ja">経歴</span></a>
-    <a href="#schedule"><span class="l-en">Schedule</span><span class="l-ja">予定</span></a>
     <a href="#blog"><span class="l-en">Blog</span><span class="l-ja">ブログ</span></a>
     <a href="#links"><span class="l-en">Links</span><span class="l-ja">リンク</span></a>
     <button id="langBtn" type="button">日本語</button>
@@ -278,69 +267,56 @@
   <h2><span class="num">01</span><span class="l-en">About me</span><span class="l-ja">自己紹介</span></h2>
   <table class="profile">
     <tr><th><span class="l-en">Name</span><span class="l-ja">氏名</span></th>
-      <td><span class="l-en">Naofumi Tonegawa</span><span class="l-ja">舎川 尚史</span></td></tr>
+      <td><span class="l-en">Naofumi Tonegawa</span><span class="l-ja">舍川 尚史</span></td></tr>
     <tr><th><span class="l-en">Affiliation</span><span class="l-ja">所属</span></th>
       <td><span class="l-en">Kotani–Watanabe Lab, University of Yamanashi (2nd-year master's)</span><span class="l-ja">山梨大学大学院 小谷・渡辺研究室（修士2年）</span></td></tr>
     <tr><th><span class="l-en">From</span><span class="l-ja">出身</span></th>
       <td><span class="l-en">Nagano; now in Kofu, Yamanashi</span><span class="l-ja">長野県出身、山梨県甲府市在住</span></td></tr>
+    <tr><th><span class="l-en">Research Interests</span><span class="l-ja">研究関心</span></th>
+      <td><span class="l-en">Gaze interaction, assistive robotics, human&ndash;robot interaction</span><span class="l-ja">視線インタラクション、支援ロボティクス、ヒューマン・ロボット・インタラクション</span></td></tr>
   </table>
-  <p class="lead"><span class="l-en">I'm a second-year master's student at the University of Yamanashi. I enjoy building things that work in the real world.</span><span class="l-ja">山梨大学の修士2年生です。実際の現場で役に立つものづくりが好きです。</span></p>
-</section>
-
-<section id="research">
-  <div class="eyebrow">Research</div>
-  <h2><span class="num">02</span>TOGAKUSHI2</h2>
-  <p class="lead"><span class="l-en"><strong>A dwell-based gaze-controlled powered wheelchair with obstacle detection.</strong>
-    Looking at an on-screen button for a moment selects it, so people who cannot use a joystick can drive hands-free.</span><span class="l-ja"><strong>障害物検知つきの、視線滞留入力式電動車いす。</strong>
-    画面上のボタンをしばらく見つめると選択されるため、ジョイスティックを使えない方もハンズフリーで運転できます。</span>
-  </p>
-
-  <div class="flow" aria-label="System data flow">
-    <span class="node"><span class="l-en">Gaze</span><span class="l-ja">視線</span></span><span class="arrow">➜</span>
-    <span class="node">GUI PC</span><span class="arrow">➜</span>
-    <span class="node">UDP</span><span class="arrow">➜</span>
-    <span class="node">ROS 2</span><span class="arrow">➜</span>
-    <span class="node">WHILL Model CR</span>
+  
+  <div class="skill-group">
+    <h3><span class="l-en">Robotics</span><span class="l-ja">ロボティクス</span></h3>
+    <span class="tag">ROS 2 (Humble)</span>
+    <span class="tag"><span class="l-en">3D LiDAR obstacle detection</span><span class="l-ja">3D LiDAR障害物検知</span></span>
+    <span class="tag"><span class="l-en">Wheelchair control (WHILL)</span><span class="l-ja">電動車いす制御（WHILL）</span></span>
   </div>
-
-  <div class="sys-grid">
-    <div class="sys-item">
-      <h4><span class="l-en">Gaze input</span><span class="l-ja">視線入力</span></h4>
-      <p><span class="l-en">Large directional buttons on a PC; commands are sent over UDP.</span><span class="l-ja">PC上の大きな方向ボタンで選択し、命令をUDPで送信します。</span></p>
-    </div>
-    <div class="sys-item">
-      <h4><span class="l-en">Obstacle detection</span><span class="l-ja">障害物検知</span></h4>
-      <p><span class="l-en">A 3D LiDAR watches the surroundings and reports obstacles to the interface.</span><span class="l-ja">3D LiDARで周囲を監視し、障害物をインターフェースへ伝えます。</span></p>
-    </div>
-    <div class="sys-item">
-      <h4><span class="l-en">Path generation</span><span class="l-ja">経路生成</span></h4>
-      <p><span class="l-en">Plans a route through doorways without a pre-built map.</span><span class="l-ja">事前の地図なしで、出入り口を通る経路を生成します。</span></p>
-    </div>
+  <div class="skill-group">
+    <h3><span class="l-en">Programming</span><span class="l-ja">プログラミング</span></h3>
+    <span class="tag">Python</span>
+    <span class="tag">C++</span>
+    <span class="tag"><span class="l-en">GUI / UDP</span><span class="l-ja">GUI・UDP通信</span></span>
   </div>
-
-  <div class="eval-panel">
-    <h3><span class="l-en">Evaluated at a special needs school</span><span class="l-ja">特別支援学校で評価</span></h3>
-    <p style="margin:0;"><span class="l-en">A student drove the wheelchair in six sessions over three months, confirming that gaze-only driving works in a real school and showing how driving changes with training.</span><span class="l-ja">生徒が3か月間・全6回の訓練で使用し、実際の学校で視線のみの運転が可能なことと、訓練による運転の変化を確認しました。</span>
-    </p>
+  <div class="skill-group">
+    <h3><span class="l-en">Interaction &amp; Field work</span><span class="l-ja">インタラクション・現場評価</span></h3>
+    <span class="tag"><span class="l-en">Gaze input / dwell selection</span><span class="l-ja">視線入力・滞留選択</span></span>
+    <span class="tag"><span class="l-en">User evaluation at a school</span><span class="l-ja">学校でのユーザー評価</span></span>
+    <span class="tag">Git / Linux / LaTeX</span>
   </div>
 </section>
+
+
 
 <section id="publications">
   <div class="eyebrow">Publications</div>
-  <h2><span class="num">03</span><span class="l-en">Publications &amp; Awards</span><span class="l-ja">業績・受賞</span></h2>
+  <h2><span class="num">02</span><span class="l-en">Publications &amp; Awards</span><span class="l-ja">業績・受賞</span></h2>
 
+  <h3>2027</h3>
   <div class="pub">
     <div class="title">Development of a Dwell-Based Gaze-Controlled Powered Wheelchair with Obstacle Detection and Its Evaluation at a Special Needs School
       <span class="badge"><span class="l-en">Accepted</span><span class="l-ja">採択済み</span></span></div>
     <div class="meta">N. Tonegawa, H. Watanabe, S. Kotani — SII 2027, Kobe, Jan 11&ndash;14, 2027 <span class="l-en">(oral)</span><span class="l-ja">（口頭発表）</span></div>
   </div>
 
+  <h3>2026</h3>
   <div class="pub">
     <div class="title">地図を用いない視線入力式電動車いすの出入り口通過の経路生成
       <span class="badge blue">IS2-16</span></div>
     <div class="meta">N. Tonegawa — ViEW2026, Yokohama, Dec 3, 2026 <span class="l-en">(poster)</span><span class="l-ja">（ポスター）</span></div>
   </div>
 
+  <h3>2025</h3>
   <div class="pub">
     <div class="title">視線入力式電動車いすにおける視線の滞留を用いたGUI</div>
     <div class="meta">N. Tonegawa, S. Kotani, H. Watanabe — ViEW2025, Yokohama, Dec 2025</div>
@@ -353,6 +329,12 @@
   </div>
 
   <div class="pub">
+    <div class="title">視線入力式電動車いすの狭い出入口通過の自動化</div>
+    <div class="meta">N. Tonegawa — <span class="l-en">Bachelor's thesis, University of Yamanashi, Mar 2025</span><span class="l-ja">山梨大学 卒業論文（2025年3月）</span></div>
+  </div>
+
+  <h3>2024</h3>
+  <div class="pub">
     <div class="title">ロボコンやまなし2024 自律型ゴルフロボット競技
       <span class="badge"><span class="l-en">Award</span><span class="l-ja">受賞</span></span></div>
     <div class="meta"><span class="l-en">Runner-up (main) &amp; 1st place (exhibition), Nov 2024</span><span class="l-ja">本競技 準優勝・エキシビション 優勝（2024年11月）</span></div>
@@ -361,7 +343,7 @@
 
 <section id="projects">
   <div class="eyebrow">Projects</div>
-  <h2><span class="num">04</span><span class="l-en">Projects</span><span class="l-ja">プロジェクト</span></h2>
+  <h2><span class="num">03</span><span class="l-en">Projects</span><span class="l-ja">プロジェクト</span></h2>
   <div class="grid">
     <div class="card">
       <h3>TOGAKUSHI2</h3>
@@ -384,51 +366,24 @@
   </div>
 </section>
 
-<section id="skills">
-  <div class="eyebrow">Skills</div>
-  <h2><span class="num">05</span><span class="l-en">Skills &amp; Tools</span><span class="l-ja">スキル・使用技術</span></h2>
-  <div class="skill-group">
-    <h3><span class="l-en">Robotics</span><span class="l-ja">ロボティクス</span></h3>
-    <span class="tag">ROS 2 (Humble)</span>
-    <span class="tag"><span class="l-en">3D LiDAR obstacle detection</span><span class="l-ja">3D LiDAR障害物検知</span></span>
-    <span class="tag"><span class="l-en">Wheelchair control (WHILL)</span><span class="l-ja">電動車いす制御（WHILL）</span></span>
-  </div>
-  <div class="skill-group">
-    <h3><span class="l-en">Programming</span><span class="l-ja">プログラミング</span></h3>
-    <span class="tag">Python</span>
-    <span class="tag">C++</span>
-    <span class="tag"><span class="l-en">GUI / UDP</span><span class="l-ja">GUI・UDP通信</span></span>
-  </div>
-  <div class="skill-group">
-    <h3><span class="l-en">Interaction &amp; Field work</span><span class="l-ja">インタラクション・現場評価</span></h3>
-    <span class="tag"><span class="l-en">Gaze input / dwell selection</span><span class="l-ja">視線入力・滞留選択</span></span>
-    <span class="tag"><span class="l-en">User evaluation at a school</span><span class="l-ja">学校でのユーザー評価</span></span>
-    <span class="tag">Git / Linux / LaTeX</span>
-  </div>
-</section>
+
 
 <section id="career">
   <div class="eyebrow">Career</div>
-  <h2><span class="num">06</span><span class="l-en">Education &amp; Career</span><span class="l-ja">学歴・職歴</span></h2>
+  <h2><span class="num">04</span><span class="l-en">Education &amp; Career</span><span class="l-ja">学歴・職歴</span></h2>
   <ul class="timeline">
     <li><span class="when">Apr 2027 &ndash;</span><br><span class="l-en">Seiko Epson Corporation (joining)</span><span class="l-ja">セイコーエプソン株式会社（入社予定）</span></li>
-    <li><span class="when">Apr 2025 &ndash; Mar 2027</span><br><span class="l-en">M.Eng. (expected), Mechatronics, University of Yamanashi</span><span class="l-ja">山梨大学大学院 メカトロニクスコース（修了見込み）</span></li>
+    <li><span class="when">Apr 2025 &ndash; Mar 2027</span><br><span class="l-en">M.Eng. (expected), Mechatronics, University of Yamanashi</span><span class="l-ja">山梨大学大学院 メカトロニクス工学コース（修了見込み）</span></li>
     <li><span class="when">Apr 2021 &ndash; Mar 2025</span><br><span class="l-en">B.Eng., Mechatronics, University of Yamanashi</span><span class="l-ja">山梨大学 工学部 メカトロニクス工学科</span></li>
     <li><span class="when">&ndash; Mar 2021</span><br><span class="l-en">Nagano Prefectural Yashiro High School</span><span class="l-ja">長野県屋代高等学校</span></li>
   </ul>
 </section>
 
-<section id="schedule">
-  <div class="eyebrow">Schedule</div>
-  <h2><span class="num">07</span><span class="l-en">Schedule</span><span class="l-ja">予定</span></h2>
-  <div class="cal-wrap">
-    <iframe src="https://calendar.google.com/calendar/embed?src=7aa6dac006a10469cfd571efb7c752d720950b82126288ac901f3972909d0460%40group.calendar.google.com&amp;ctz=Asia%2FTokyo" title="Public Schedule" loading="lazy"></iframe>
-  </div>
-</section>
+
 
 <section id="blog">
   <div class="eyebrow">Blog</div>
-  <h2><span class="num">08</span><span class="l-en">Latest Posts</span><span class="l-ja">最近の記事</span></h2>
+  <h2><span class="num">05</span><span class="l-en">Latest Posts</span><span class="l-ja">最近の記事</span></h2>
   <div class="grid">
     <a class="post-card" href="blog/pastiche-lm-first-results/index.html">
       <div class="date">2026-12-06</div>
@@ -457,7 +412,7 @@
 
 <section id="links">
   <div class="eyebrow">Links</div>
-  <h2><span class="num">09</span><span class="l-en">Links</span><span class="l-ja">リンク</span></h2>
+  <h2><span class="num">06</span><span class="l-en">Links</span><span class="l-ja">リンク</span></h2>
   <ul class="link-list">
     <li>GitHub: <a href="https://github.com/shiba0627">github.com/shiba0627</a></li>
     <li><span class="l-en">Contact: </span><span class="l-ja">連絡先：</span><a href="mailto:tonegawa.naofumi@outlook.com">tonegawa.naofumi@outlook.com</a></li>
@@ -471,7 +426,7 @@
 <footer>
   <div class="wrap">
     &copy; <span id="year"></span> Naofumi Tonegawa. Built with GitHub Pages.
-    <div style="margin-top:6px;"><span class="l-en">Visitors:</span><span class="l-ja">来訪者：</span> <span id="busuanzi_value_site_uv">-</span> · <span class="l-en">Visits:</span><span class="l-ja">訪問数：</span> <span id="busuanzi_value_site_pv">-</span></div>
+    <div style="margin-top:8px;"><span class="cbadge"><span class="cbadge-label"><span class="l-en">Visitors</span><span class="l-ja">来訪者</span></span><span class="cbadge-value" id="busuanzi_value_site_uv">-</span></span><span class="cbadge"><span class="cbadge-label"><span class="l-en">Visits</span><span class="l-ja">訪問数</span></span><span class="cbadge-value" id="busuanzi_value_site_pv">-</span></span></div>
   </div>
 </footer>
 
