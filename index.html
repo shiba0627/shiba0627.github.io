@@ -40,8 +40,11 @@
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
   @keyframes scrollHint{0%,100%{transform:translateY(0); opacity:.85}50%{transform:translateY(8px); opacity:.4}}
   header.hero{position:relative; overflow:hidden; color:#fff;
-    background:#0b2440;
+    background:linear-gradient(120deg,#0b2440,#123f6e,#1b5fb4,#123f6e);
+    background-size:220% 220%; animation:gradShift 14s ease infinite;
     padding:48px 20px 24px;}
+  #heroParticles{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  @media (prefers-reduced-motion: reduce){header.hero{animation:none;}}
   header.hero::before{display:none;}
   .hero .wrap{position:relative; z-index:1;}
   .hero .kicker{font-family:"IBM Plex Mono", monospace; font-size:.82rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
@@ -242,6 +245,7 @@
 <div id="progress"></div>
 
 <header class="hero">
+  <canvas id="heroParticles" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Naofumi Tonegawa</h1>
     <div class="jp">舍川 尚史</div>
@@ -543,6 +547,34 @@
     document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
   })();
 
+</script>
+<script>
+// hero glowing gaze trajectory
+(function(){
+  const canvas=document.getElementById('heroParticles');
+  if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ctx=canvas.getContext('2d'), hero=canvas.parentElement;
+  let W,H,trail=[],t=0,pointer=null;
+  function resize(){W=canvas.width=hero.offsetWidth;H=canvas.height=hero.offsetHeight;}
+  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();
+    pointer={x:e.clientX-b.left,y:e.clientY-b.top};});
+  hero.addEventListener('pointerleave',()=>pointer=null);
+  function loop(){t+=0.008;ctx.clearRect(0,0,W,H);
+    const gx=pointer?pointer.x:W*(0.5+0.38*Math.sin(t*1.7)+0.08*Math.sin(t*4.3));
+    const gy=pointer?pointer.y:H*(0.5+0.34*Math.sin(t*2.3+1.2));
+    trail.push({x:gx,y:gy});if(trail.length>90)trail.shift();
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],k=i/trail.length;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle='rgba(120,200,255,'+(k*0.85)+')';
+      ctx.lineWidth=1+k*3;ctx.shadowColor='rgba(80,180,255,.9)';
+      ctx.shadowBlur=12*k;ctx.stroke();}
+    ctx.beginPath();ctx.arc(gx,gy,4,0,Math.PI*2);
+    ctx.fillStyle='#fff';ctx.shadowColor='rgba(120,200,255,1)';
+    ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+    requestAnimationFrame(loop);}
+  resize();addEventListener('resize',resize);loop();
+})();
 </script>
 </body>
 </html>
