@@ -43,7 +43,7 @@ header.hero{color:#fff;background:linear-gradient(120deg,#0b2440,#123f6e,#1b5fb4
   <a class="home" href="index.html">← Naofumi Tonegawa ホームへ戻る</a>
   <div class="kicker">Command Dictionary</div>
   <h1>Linux ⇄ PowerShell コマンド辞典</h1>
-  <p class="jp">やりたいことから、bash と PowerShell のコマンドを並べて引けます。Git・tmux・ROS 2 も収録。</p>
+  <p class="jp">やりたいことから、bash と PowerShell のコマンドを並べて引けます。Git・tmux・ROS 2・SSH・uv・LaTeX・WSL・Docker も収録。</p>
   <div class="chips" id="stats"></div>
  </div>
 </header>
@@ -60,6 +60,12 @@ nav.toc{position:sticky;top:0;z-index:50;background:light-dark(rgba(255,255,255,
 .cats button[aria-pressed=true]{border-color:var(--accent)}
 .cats button:hover{color:var(--navy);background:var(--soft)}
 .cats button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.os{display:flex;gap:4px;padding:0 0 10px;align-items:center}
+.os span{font-size:.82rem;color:var(--sub);font-weight:700;margin-right:2px}
+.os button{background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:.85rem;font-weight:600;padding:4px 14px;border-radius:999px;min-height:32px}
+.os button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}
+body[data-os=linux] .cmd.os-p,body[data-os=ps] .cmd.os-l{display:none}
+body[data-os=linux] .pair,body[data-os=ps] .pair{grid-template-columns:minmax(0,1fr)}
 .cats span{font-family:"IBM Plex Mono",monospace;font-size:.75rem;margin-left:5px;opacity:.75}
 </style>
 <nav class="toc" aria-label="検索とカテゴリ">
@@ -69,6 +75,7 @@ nav.toc{position:sticky;top:0;z-index:50;background:light-dark(rgba(255,255,255,
    <kbd>/</kbd>
   </label>
   <div class="cats" id="cats"></div>
+  <div class="os" id="os"><span>表示</span><button type="button" data-os="both" aria-pressed="true">両方</button><button type="button" data-os="linux" aria-pressed="false">Linux</button><button type="button" data-os="ps" aria-pressed="false">PowerShell</button></div>
  </div>
 </nav>
 
@@ -302,11 +309,74 @@ ROS 2 ⟫ ノードのつながりを図で見る ⟫ rqt_graph ⟫ rqt_graph �
 ROS 2 ⟫ 3D で可視化 ⟫ rviz2 ⟫ rviz2 ⟫ ⟫
 ROS 2 ⟫ ドメイン ID を分ける ⟫ export ROS_DOMAIN_ID=10 ⟫ $env:ROS_DOMAIN_ID = 10 ⟫ 同じネットワークの他の人のノードと混ざらないように ⟫
 ROS 2 ⟫ 環境の診断 ⟫ ros2 doctor --report ⟫ ros2 doctor --report ⟫ ⟫
+SSH ⟫ 鍵ペアを作る（Ed25519） ⟫ ssh-keygen -t ed25519 -C "comment" ⟫ ssh-keygen -t ed25519 -C "comment" ⟫ 環境ごとに別の鍵を作る。秘密鍵 id_ed25519 は絶対に渡さない ⟫
+SSH ⟫ 公開鍵をサーバーに登録 ⟫ ssh-copy-id user@host ⟫ type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@host "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys" ⟫ Windows には ssh-copy-id が無いのでパイプで送る ⟫
+SSH ⟫ 設定ファイルを開く ⟫ nano ~/.ssh/config ⟫ code $env:USERPROFILE\.ssh\config ⟫ Host lab-pc / HostName / User / IdentityFile を書くと ssh lab-pc で繋がる ⟫
+SSH ⟫ 別名で接続 ⟫ ssh lab-pc ⟫ ssh lab-pc ⟫ config の Host 名がそのまま使える ⟫
+SSH ⟫ ローカルポートフォワード ⟫ ssh -L 8080:localhost:80 user@host ⟫ ssh -L 8080:localhost:80 user@host ⟫ 手元の 8080 がサーバー側の 80 につながる。研究室の Web UI を見るのに便利 ⟫
+SSH ⟫ リモートポートフォワード ⟫ ssh -R 8080:localhost:3000 user@host ⟫ ssh -R 8080:localhost:3000 user@host ⟫ サーバー側の 8080 が手元の 3000 につながる ⟫
+SSH ⟫ SOCKS プロキシ ⟫ ssh -D 1080 user@host ⟫ ssh -D 1080 user@host ⟫ ブラウザのプロキシを localhost:1080 にするとサーバー経由になる ⟫
+SSH ⟫ 踏み台経由で接続 ⟫ ssh -J bastion user@target ⟫ ssh -J bastion user@target ⟫ config の ProxyJump でも同じ ⟫
+SSH ⟫ フォルダを同期（rsync） ⟫ rsync -avz --progress src/ user@host:~/dst/ ⟫ scp -r src user@host:~/dst ⟫ rsync は差分だけ送る。末尾スラッシュの有無で意味が変わるので注意。Windows は WSL 内で rsync が使える ⟫
+SSH ⟫ 鍵をエージェントに登録 ⟫ eval "$(ssh-agent -s)"; ssh-add ~/.ssh/id_ed25519 ⟫ Start-Service ssh-agent; ssh-add $env:USERPROFILE\.ssh\id_ed25519 ⟫ パスフレーズ入力を省略できる ⟫
+SSH ⟫ 公開鍵のフィンガープリント ⟫ ssh-keygen -lf ~/.ssh/id_ed25519.pub ⟫ ssh-keygen -lf $env:USERPROFILE\.ssh\id_ed25519.pub ⟫ GitHub に登録した鍵と一致するか確認できる ⟫
+SSH ⟫ ホスト鍵の記録を消す ⟫ ssh-keygen -R host ⟫ ssh-keygen -R host ⟫ サーバー再構築で警告が出たとき。なりすましでないか確認してから ⟫
+SSH ⟫ 接続を詳しく見る ⟫ ssh -v user@host ⟫ ssh -v user@host ⟫ 繋がらない原因を調べる。-vvv でさらに詳しく ⟫
+SSH ⟫ 切断されにくくする ⟫ ssh -o ServerAliveInterval=60 user@host ⟫ ssh -o ServerAliveInterval=60 user@host ⟫ 60秒ごとに生存確認を送る。config に書いておくと楽 ⟫
+Python・uv ⟫ プロジェクトを作る ⟫ uv init myproj ⟫ uv init myproj ⟫ pyproject.toml などが生成される ⟫
+Python・uv ⟫ 依存を追加 ⟫ uv add requests ⟫ uv add requests ⟫ pyproject.toml と uv.lock が更新される ⟫
+Python・uv ⟫ 依存を削除 ⟫ uv remove requests ⟫ uv remove requests ⟫ ⟫
+Python・uv ⟫ 環境を同期 ⟫ uv sync ⟫ uv sync ⟫ uv.lock どおりに .venv を作る。clone 直後はこれ ⟫
+Python・uv ⟫ スクリプトを実行 ⟫ uv run python main.py ⟫ uv run python main.py ⟫ .venv を有効化しなくても実行できる ⟫
+Python・uv ⟫ 一時的にパッケージを使って実行 ⟫ uv run --with pandas python analysis.py ⟫ uv run --with pandas python analysis.py ⟫ プロジェクトに追加せずに使える ⟫
+Python・uv ⟫ ツールを実行（インストール不要） ⟫ uvx ruff check . ⟫ uvx ruff check . ⟫ 常時使うなら uv tool install ruff ⟫
+Python・uv ⟫ 仮想環境を作る ⟫ uv venv ⟫ uv venv ⟫ 標準の python -m venv .venv でも同じ ⟫
+Python・uv ⟫ 仮想環境を有効化 ⟫ source .venv/bin/activate ⟫ .venv\Scripts\Activate.ps1 ⟫ 抜けるのは deactivate。PS は実行ポリシーの許可が要る場合がある ⟫
+Python・uv ⟫ Python のバージョンを指定 ⟫ uv python install 3.12 ⟫ uv python install 3.12 ⟫ uv run --python 3.12 でその場指定もできる ⟫
+Python・uv ⟫ インストール済み一覧 ⟫ uv pip list ⟫ uv pip list ⟫ ⟫
+Python・uv ⟫ requirements.txt を書き出す ⟫ uv export --format requirements-txt > requirements.txt ⟫ uv export --format requirements-txt > requirements.txt ⟫ uv が無い環境へ渡すとき ⟫
+LaTeX ⟫ コンパイル（LuaLaTeX） ⟫ latexmk -lualatex main.tex ⟫ latexmk -lualatex main.tex ⟫ 日本語は LuaLaTeX か upLaTeX。設定は .latexmkrc に書く ⟫
+LaTeX ⟫ 変更を監視して自動コンパイル ⟫ latexmk -lualatex -pvc main.tex ⟫ latexmk -lualatex -pvc main.tex ⟫ 保存するたびに PDF が更新される ⟫
+LaTeX ⟫ 中間ファイルを消す ⟫ latexmk -C ⟫ latexmk -C ⟫ PDF も消える。-c なら PDF は残る ⟫
+LaTeX ⟫ エラー箇所を探す ⟫ grep -n "^!" main.log ⟫ Select-String "^!" main.log ⟫ ログの ! で始まる行がエラー ⟫
+LaTeX ⟫ パッケージを追加 ⟫ tlmgr install packagename ⟫ tlmgr install packagename ⟫ TeX Live の場合。MiKTeX は自動で入ることが多い ⟫
+LaTeX ⟫ スタイルファイルの場所 ⟫ kpsewhich geometry.sty ⟫ kpsewhich geometry.sty ⟫ 見つからなければ未インストール ⟫
+LaTeX ⟫ 文献を処理 ⟫ biber main ⟫ biber main ⟫ BibTeX の場合は bibtex main。latexmk が自動で呼ぶことが多い ⟫
+LaTeX ⟫ PDF の情報を見る ⟫ pdfinfo main.pdf ⟫ pdfinfo main.pdf ⟫ ページ数やサイズを確認できる ⟫
+WSL ⟫ ディストリビューション一覧 ⟫ cat /etc/os-release ⟫ wsl -l -v ⟫ Linux 欄は WSL 内、PowerShell 欄は Windows 側の操作 ⟫
+WSL ⟫ 指定して起動 ⟫ — ⟫ wsl -d Ubuntu-22.04 ⟫ 既定を変えるのは wsl --set-default Ubuntu-22.04 ⟫
+WSL ⟫ WSL を完全に止める ⟫ exit ⟫ wsl --shutdown ⟫ 設定変更の反映やメモリ解放に ⟫
+WSL ⟫ Windows のファイルへ移動 ⟫ cd /mnt/c/Users/ ⟫ — ⟫ C ドライブは /mnt/c に見える。アクセスは少し遅い ⟫
+WSL ⟫ 今のフォルダをエクスプローラーで開く ⟫ explorer.exe . ⟫ explorer.exe . ⟫ WSL 内から Windows のアプリも起動できる ⟫
+WSL ⟫ WSL のファイルを Windows から開く ⟫ — ⟫ explorer.exe \\wsl$\Ubuntu\home\ ⟫ パスは \\wsl.localhost\Ubuntu\... でも可 ⟫
+WSL ⟫ パスを変換 ⟫ wslpath -w ~/work ⟫ wsl wslpath -w ~/work ⟫ -u で Windows パスから Linux パスへ逆変換 ⟫
+WSL ⟫ WSL の IP アドレス ⟫ hostname -I ⟫ wsl hostname -I ⟫ Windows から WSL のサーバーに繋ぐとき ⟫
+WSL ⟫ メモリ上限を設定 ⟫ — ⟫ code $env:USERPROFILE\.wslconfig ⟫ [wsl2] の下に memory=8GB などと書いて wsl --shutdown で反映 ⟫
+WSL ⟫ バックアップ（エクスポート） ⟫ — ⟫ wsl --export Ubuntu backup.tar ⟫ 戻すのは wsl --import Ubuntu C:\wsl\Ubuntu backup.tar ⟫
+画像・動画 ⟫ 画像をリサイズ ⟫ magick in.jpg -resize 1200x out.jpg ⟫ magick in.jpg -resize 1200x out.jpg ⟫ ImageMagick。1200x は幅指定、高さは自動 ⟫
+画像・動画 ⟫ フォルダ内の画像を一括変換 ⟫ mogrify -resize 1200x -format webp *.jpg ⟫ mogrify -resize 1200x -format webp *.jpg ⟫ 元ファイルは残る（-format 指定時） ⟫
+画像・動画 ⟫ 画像の情報を見る ⟫ identify photo.jpg ⟫ identify photo.jpg ⟫ サイズや形式が分かる ⟫
+画像・動画 ⟫ 動画を切り出す ⟫ ffmpeg -ss 00:01:00 -i in.mp4 -t 30 -c copy out.mp4 ⟫ ffmpeg -ss 00:01:00 -i in.mp4 -t 30 -c copy out.mp4 ⟫ -c copy は再エンコードなしで高速だが切れ目はキーフレーム単位 ⟫
+画像・動画 ⟫ 動画を圧縮 ⟫ ffmpeg -i in.mp4 -vcodec libx264 -crf 23 out.mp4 ⟫ ffmpeg -i in.mp4 -vcodec libx264 -crf 23 out.mp4 ⟫ crf が小さいほど高画質・大容量。18〜28 が目安 ⟫
+画像・動画 ⟫ 音声だけ取り出す ⟫ ffmpeg -i in.mp4 -vn -c:a copy out.m4a ⟫ ffmpeg -i in.mp4 -vn -c:a copy out.m4a ⟫ ⟫
+画像・動画 ⟫ 動画から GIF を作る ⟫ ffmpeg -i in.mp4 -vf "fps=12,scale=640:-1" out.gif ⟫ ffmpeg -i in.mp4 -vf "fps=12,scale=640:-1" out.gif ⟫ 発表資料や README に貼るのに便利 ⟫
+画像・動画 ⟫ サムネイルを1枚抜く ⟫ ffmpeg -ss 5 -i in.mp4 -frames:v 1 thumb.jpg ⟫ ffmpeg -ss 5 -i in.mp4 -frames:v 1 thumb.jpg ⟫ 5秒目のフレーム ⟫
+画像・動画 ⟫ 動画の情報を見る ⟫ ffprobe in.mp4 ⟫ ffprobe in.mp4 ⟫ 解像度・コーデック・長さが分かる ⟫
+Docker ⟫ 実行中のコンテナ一覧 ⟫ docker ps ⟫ docker ps ⟫ 止まっているものも見るなら docker ps -a ⟫
+Docker ⟫ イメージ一覧 ⟫ docker images ⟫ docker images ⟫ ⟫
+Docker ⟫ コンテナを起動して入る ⟫ docker run -it --rm ubuntu bash ⟫ docker run -it --rm ubuntu bash ⟫ --rm で終了時に自動削除 ⟫
+Docker ⟫ フォルダを共有して起動 ⟫ docker run -it --rm -v "$PWD":/work -w /work ubuntu bash ⟫ docker run -it --rm -v "${PWD}:/work" -w /work ubuntu bash ⟫ 手元のフォルダがコンテナの /work に見える ⟫
+Docker ⟫ GPU を使って起動 ⟫ docker run -it --rm --gpus all pytorch/pytorch bash ⟫ docker run -it --rm --gpus all pytorch/pytorch bash ⟫ NVIDIA Container Toolkit が必要 ⟫
+Docker ⟫ イメージをビルド ⟫ docker build -t myapp . ⟫ docker build -t myapp . ⟫ Dockerfile のあるフォルダで実行 ⟫
+Docker ⟫ Compose で起動・停止 ⟫ docker compose up -d ⟫ docker compose up -d ⟫ 止めるのは docker compose down ⟫
+Docker ⟫ ログを見る ⟫ docker logs -f container_name ⟫ docker logs -f container_name ⟫ Ctrl+C で抜ける ⟫
+Docker ⟫ 実行中コンテナに入る ⟫ docker exec -it container_name bash ⟫ docker exec -it container_name bash ⟫ ⟫
+Docker ⟫ 不要なものを掃除 ⟫ docker system prune ⟫ docker system prune ⟫ 止まったコンテナや未使用イメージを削除。-a でさらに広く ⟫
 </script>
 
 <script>
 {
-const EN={'ファイル・ディレクトリ':'Files','テキスト処理':'Text','検索・ヘルプ':'Search & Help','プロセス・サービス':'Processes','ネットワーク':'Network','システム情報':'System','ユーザー・権限':'Permissions','環境変数・設定':'Environment','圧縮・展開':'Archives','パッケージ':'Packages','パイプ・構文':'Shell Syntax','Git':'Version Control','tmux':'Terminal Multiplexer','ROS 2':'Robot OS'};
+const EN={'ファイル・ディレクトリ':'Files','テキスト処理':'Text','検索・ヘルプ':'Search & Help','プロセス・サービス':'Processes','ネットワーク':'Network','システム情報':'System','ユーザー・権限':'Permissions','環境変数・設定':'Environment','圧縮・展開':'Archives','パッケージ':'Packages','パイプ・構文':'Shell Syntax','Git':'Version Control','tmux':'Terminal Multiplexer','ROS 2':'Robot OS','SSH':'Secure Shell','Python・uv':'Python / uv','LaTeX':'Typesetting','WSL':'Windows Subsystem for Linux','画像・動画':'Media','Docker':'Containers'};
 const D=document.getElementById('data').textContent.trim().split('\n').map((l,i)=>{const[c,t,lx,ps,n,al]=l.split('⟫').map(s=>(s||'').trim());return{i,c,t,lx,ps,n,al}});
 const cats=[...new Set(D.map(d=>d.c))];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -321,8 +391,8 @@ const cpIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 const okIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 const match=(d,w)=>{if(!w.length)return true;const h=[d.c,d.t,d.lx,d.ps,d.n,d.al,EN[d.c]||''].join(' ').toLowerCase();return w.every(x=>h.includes(x.toLowerCase()))};
 function cmd(cls,label,text,al,w,id,k){
- if(!text||text==='—')return `<div class="cmd na"><span class="badge ${cls}">${label}</span><code>対応する操作なし</code></div>`;
- return `<div class="cmd"><span class="badge ${cls}">${label}</span><code>${hl(text,w)}</code>${al?`<div class="al">別名: ${hl(al,w)}</div>`:''}<button class="cp" type="button" data-id="${id}" data-k="${k}" aria-label="${label} のコマンドをコピー">${cpIcon}</button></div>`;
+ if(!text||text==='—')return `<div class="cmd na ${k==='l'?'os-l':'os-p'}"><span class="badge ${cls}">${label}</span><code>対応する操作なし</code></div>`;
+ return `<div class="cmd ${k==='l'?'os-l':k==='p'?'os-p':''}"><span class="badge ${cls}">${label}</span><code>${hl(text,w)}</code>${al?`<div class="al">別名: ${hl(al,w)}</div>`:''}<button class="cp" type="button" data-id="${id}" data-k="${k}" aria-label="${label} のコマンドをコピー">${cpIcon}</button></div>`;
 }
 function item(d,w){
  const same=d.lx===d.ps;
@@ -344,6 +414,11 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!=
 list.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const d=D[+b.dataset.id];const t=b.dataset.k==='l'?d.lx:d.ps;
  try{await navigator.clipboard.writeText(t);b.classList.add('ok');b.innerHTML=okIcon;setTimeout(()=>{b.classList.remove('ok');b.innerHTML=cpIcon},1200)}
  catch(x){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+const osEl=document.getElementById('os');
+let os='both';try{os=localStorage.getItem('cd-os')||'both'}catch(e){}
+const setOs=v=>{os=v;document.body.dataset.os=v;osEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v));try{localStorage.setItem('cd-os',v)}catch(e){}};
+osEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setOs(b.dataset.os)});
+setOs(['both','linux','ps'].includes(os)?os:'both');
 draw();
 }
 </script>
