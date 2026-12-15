@@ -43,7 +43,7 @@ header.hero{color:#fff;background:linear-gradient(120deg,#0b2440,#123f6e,#1b5fb4
   <a class="home" href="index.html">← Naofumi Tonegawa ホームへ戻る</a>
   <div class="kicker">Command Dictionary</div>
   <h1>Linux ⇄ PowerShell コマンド辞典</h1>
-  <p class="jp">やりたいことから、bash と PowerShell のコマンドを並べて引けます。Git・tmux・ROS 2・SSH・uv・LaTeX・WSL・Docker も収録。</p>
+  <p class="jp">やりたいことから、bash と PowerShell のコマンドを並べて引けます。Git・tmux・ROS 2・SSH・uv・LaTeX・WSL・Docker・C++ も収録。</p>
   <div class="chips" id="stats"></div>
  </div>
 </header>
@@ -372,11 +372,31 @@ Docker ⟫ Compose で起動・停止 ⟫ docker compose up -d ⟫ docker compos
 Docker ⟫ ログを見る ⟫ docker logs -f container_name ⟫ docker logs -f container_name ⟫ Ctrl+C で抜ける ⟫
 Docker ⟫ 実行中コンテナに入る ⟫ docker exec -it container_name bash ⟫ docker exec -it container_name bash ⟫ ⟫
 Docker ⟫ 不要なものを掃除 ⟫ docker system prune ⟫ docker system prune ⟫ 止まったコンテナや未使用イメージを削除。-a でさらに広く ⟫
+C++・CMake ⟫ コンパイル（基本） ⟫ g++ -std=c++17 -Wall -Wextra -O2 main.cpp -o app ⟫ cl /std:c++17 /EHsc /W4 main.cpp ⟫ PowerShell 欄は MSVC。MinGW の g++ があれば Linux と同じ書き方でよい ⟫
+C++・CMake ⟫ デバッグ用にコンパイル ⟫ g++ -std=c++17 -g -O0 main.cpp -o app ⟫ cl /std:c++17 /EHsc /Zi /Od main.cpp ⟫ -g でデバッグ情報を付ける ⟫
+C++・CMake ⟫ 複数ファイルをコンパイル ⟫ g++ -std=c++17 main.cpp sub.cpp -o app ⟫ cl /std:c++17 /EHsc main.cpp sub.cpp ⟫ ファイルが増えたら CMake に移る合図 ⟫
+C++・CMake ⟫ 実行 ⟫ ./app ⟫ .\app.exe ⟫ ⟫
+C++・CMake ⟫ デバッガで実行 ⟫ gdb ./app ⟫ — ⟫ gdb 内では run、break main.cpp:10、print 変数、bt。Windows は Visual Studio のデバッガ ⟫
+C++・CMake ⟫ サニタイザでバグ検出 ⟫ g++ -std=c++17 -g -fsanitize=address,undefined main.cpp -o app ⟫ cl /std:c++17 /EHsc /Zi /fsanitize=address main.cpp ⟫ メモリ破壊や未定義動作を実行時に検出してくれる ⟫
+C++・CMake ⟫ CMakeLists.txt（最小構成） ⟫ cmake_minimum_required(VERSION 3.16)\nproject(myapp CXX)\n\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nadd_executable(myapp main.cpp) ⟫ cmake_minimum_required(VERSION 3.16)\nproject(myapp CXX)\n\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nadd_executable(myapp main.cpp) ⟫ これが土台。ソースが増えたら add_executable に並べる ⟫
+C++・CMake ⟫ ライブラリを作ってリンク ⟫ add_library(mylib src/lib.cpp)\ntarget_include_directories(mylib PUBLIC include)\n\nadd_executable(myapp main.cpp)\ntarget_link_libraries(myapp PRIVATE mylib) ⟫ add_library(mylib src/lib.cpp)\ntarget_include_directories(mylib PUBLIC include)\n\nadd_executable(myapp main.cpp)\ntarget_link_libraries(myapp PRIVATE mylib) ⟫ PUBLIC は使う側にも伝播、PRIVATE は自分だけ ⟫
+C++・CMake ⟫ 外部ライブラリを使う（find_package） ⟫ find_package(OpenCV REQUIRED)\n\nadd_executable(myapp main.cpp)\ntarget_link_libraries(myapp PRIVATE ${OpenCV_LIBS}) ⟫ find_package(OpenCV REQUIRED)\n\nadd_executable(myapp main.cpp)\ntarget_link_libraries(myapp PRIVATE ${OpenCV_LIBS}) ⟫ Eigen3::Eigen のようにターゲット名でリンクできるものが増えている ⟫
+C++・CMake ⟫ 警告を有効にする ⟫ target_compile_options(myapp PRIVATE -Wall -Wextra) ⟫ target_compile_options(myapp PRIVATE /W4) ⟫ 両対応なら $<IF:$<CXX_COMPILER_ID:MSVC>,/W4,-Wall;-Wextra> と書く ⟫
+C++・CMake ⟫ ビルドタイプを指定 ⟫ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release ⟫ cmake -S . -B build ⟫ Windows の Visual Studio 生成はマルチ構成なので、ビルド時に --config Release を付ける ⟫
+C++・CMake ⟫ 設定してビルド ⟫ cmake -S . -B build && cmake --build build -j ⟫ cmake -S . -B build; cmake --build build --config Release ⟫ -j は並列ビルド。生成物は build フォルダに入る ⟫
+C++・CMake ⟫ ビルドしたものを実行 ⟫ ./build/myapp ⟫ .\build\Release\myapp.exe ⟫ Windows は構成名のフォルダが挟まる ⟫
+C++・CMake ⟫ ビルドフォルダを消してやり直す ⟫ rm -rf build ⟫ Remove-Item build -Recurse -Force ⟫ CMake の設定がおかしくなったらまずこれ ⟫
+C++・CMake ⟫ compile_commands.json を出す ⟫ cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ⟫ cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ⟫ clangd などの補完・静的解析が正確になる ⟫
+C++・CMake ⟫ テストを登録して実行 ⟫ enable_testing()\nadd_test(NAME mytest COMMAND myapp_test) ⟫ enable_testing()\nadd_test(NAME mytest COMMAND myapp_test) ⟫ 実行は ctest --test-dir build。CMakeLists 側は両OS共通 ⟫
+C++・CMake ⟫ インストール ⟫ cmake --install build --prefix ~/.local ⟫ cmake --install build --prefix C:\tools\myapp ⟫ install(TARGETS myapp) を書いておく必要がある ⟫
+C++・CMake ⟫ ROS 2（ament_cmake）の CMakeLists ⟫ cmake_minimum_required(VERSION 3.8)\nproject(my_pkg)\n\nfind_package(ament_cmake REQUIRED)\nfind_package(rclcpp REQUIRED)\n\nadd_executable(my_node src/my_node.cpp)\nament_target_dependencies(my_node rclcpp)\n\ninstall(TARGETS my_node\n  DESTINATION lib/${PROJECT_NAME})\n\nament_package() ⟫ cmake_minimum_required(VERSION 3.8)\nproject(my_pkg)\n\nfind_package(ament_cmake REQUIRED)\nfind_package(rclcpp REQUIRED)\n\nadd_executable(my_node src/my_node.cpp)\nament_target_dependencies(my_node rclcpp)\n\ninstall(TARGETS my_node\n  DESTINATION lib/${PROJECT_NAME})\n\nament_package() ⟫ package.xml にも依存を書く。ビルドは colcon build ⟫
+C++・CMake ⟫ コード整形 ⟫ clang-format -i main.cpp ⟫ clang-format -i main.cpp ⟫ .clang-format にスタイルを書いておく ⟫
+C++・CMake ⟫ vcpkg でライブラリを入れる ⟫ vcpkg install fmt ⟫ vcpkg install fmt ⟫ CMake 側は -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake を付けて設定する ⟫
 </script>
 
 <script>
 {
-const EN={'ファイル・ディレクトリ':'Files','テキスト処理':'Text','検索・ヘルプ':'Search & Help','プロセス・サービス':'Processes','ネットワーク':'Network','システム情報':'System','ユーザー・権限':'Permissions','環境変数・設定':'Environment','圧縮・展開':'Archives','パッケージ':'Packages','パイプ・構文':'Shell Syntax','Git':'Version Control','tmux':'Terminal Multiplexer','ROS 2':'Robot OS','SSH':'Secure Shell','Python・uv':'Python / uv','LaTeX':'Typesetting','WSL':'Windows Subsystem for Linux','画像・動画':'Media','Docker':'Containers'};
+const EN={'ファイル・ディレクトリ':'Files','テキスト処理':'Text','検索・ヘルプ':'Search & Help','プロセス・サービス':'Processes','ネットワーク':'Network','システム情報':'System','ユーザー・権限':'Permissions','環境変数・設定':'Environment','圧縮・展開':'Archives','パッケージ':'Packages','パイプ・構文':'Shell Syntax','Git':'Version Control','tmux':'Terminal Multiplexer','ROS 2':'Robot OS','SSH':'Secure Shell','Python・uv':'Python / uv','LaTeX':'Typesetting','WSL':'Windows Subsystem for Linux','画像・動画':'Media','Docker':'Containers','C++・CMake':'C++ / CMake'};
 const D=document.getElementById('data').textContent.trim().split('\n').map((l,i)=>{const[c,t,lx,ps,n,al]=l.split('⟫').map(s=>(s||'').trim());return{i,c,t,lx,ps,n,al}});
 const cats=[...new Set(D.map(d=>d.c))];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -392,7 +412,7 @@ const okIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 const match=(d,w)=>{if(!w.length)return true;const h=[d.c,d.t,d.lx,d.ps,d.n,d.al,EN[d.c]||''].join(' ').toLowerCase();return w.every(x=>h.includes(x.toLowerCase()))};
 function cmd(cls,label,text,al,w,id,k){
  if(!text||text==='—')return `<div class="cmd na ${k==='l'?'os-l':'os-p'}"><span class="badge ${cls}">${label}</span><code>対応する操作なし</code></div>`;
- return `<div class="cmd ${k==='l'?'os-l':k==='p'?'os-p':''}"><span class="badge ${cls}">${label}</span><code>${hl(text,w)}</code>${al?`<div class="al">別名: ${hl(al,w)}</div>`:''}<button class="cp" type="button" data-id="${id}" data-k="${k}" aria-label="${label} のコマンドをコピー">${cpIcon}</button></div>`;
+ return `<div class="cmd ${k==='l'?'os-l':k==='p'?'os-p':''}"><span class="badge ${cls}">${label}</span><code>${hl(text,w).replace(/\\n/g,'<br>')}</code>${al?`<div class="al">別名: ${hl(al,w)}</div>`:''}<button class="cp" type="button" data-id="${id}" data-k="${k}" aria-label="${label} のコマンドをコピー">${cpIcon}</button></div>`;
 }
 function item(d,w){
  const same=d.lx===d.ps;
@@ -411,7 +431,7 @@ function draw(){
 catEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('cd-cat',cur)}catch(x){}draw();const nav=document.querySelector('nav.toc');if(scrollY<nav.offsetTop)scrollTo({top:nav.offsetTop,behavior:'smooth'})});
 q.addEventListener('input',draw);
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();q.select()}else if(e.key==='Escape'&&document.activeElement===q){q.value='';draw()}});
-list.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const d=D[+b.dataset.id];const t=b.dataset.k==='l'?d.lx:d.ps;
+list.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const d=D[+b.dataset.id];const t=(b.dataset.k==='l'?d.lx:d.ps).replace(/\\n/g,'\n');
  try{await navigator.clipboard.writeText(t);b.classList.add('ok');b.innerHTML=okIcon;setTimeout(()=>{b.classList.remove('ok');b.innerHTML=cpIcon},1200)}
  catch(x){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 const osEl=document.getElementById('os');
