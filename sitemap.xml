@@ -13,6 +13,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://shiba0627.github.io/commands.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://shiba0627.github.io/blog.html</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
